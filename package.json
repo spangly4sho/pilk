@@ -1,0 +1,32 @@
+{
+  "name": "pilk",
+  "version": "1.0.0",
+  "description": "Pepsi + milk = Pilk. A local web app that prices Pilk at your ratio, finds nearby stores with both in stock, and names your custom blend.",
+  "type": "module",
+  "bin": {
+    "pilk": "bin/pilk.js"
+  },
+  "files": [
+    "bin",
+    "src",
+    "public",
+    "README.md"
+  ],
+  "engines": {
+    "node": ">=18.17"
+  },
+  "scripts": {
+    "start": "node bin/pilk.js",
+    "dev": "node bin/pilk.js --no-open",
+    "test": "node --test",
+    "update-snapshot": "node scripts/update-bls-snapshot.js"
+  },
+  "keywords": [
+    "pilk",
+    "pepsi",
+    "milk",
+    "cli",
+    "price"
+  ],
+  "license": "MIT"
+}

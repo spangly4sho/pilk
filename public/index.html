@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <title>Pilk</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alata&family=Instrument+Sans:wght@500;600;700;800&family=Source+Code+Pro:wght@500;600&display=swap" />
+    <link rel="stylesheet" href="/styles.css" />
+    <script type="module" src="/app.js"></script>
+  </head>
+  <body>
+    <div class="page">
+      <header class="topbar">
+        <div class="brand">
+          <div class="brand-mark" aria-hidden="true">
+            <svg width="20" height="24" viewBox="0 0 20 24" fill="none">
+              <path d="M2.5 2L4.2 21.5C4.3 22.3 5 23 5.8 23H14.2C15 23 15.7 22.3 15.8 21.5L17.5 2H2.5Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" />
+              <path d="M4.8 10.5H15.2L14.5 21.5H5.5L4.8 10.5Z" fill="#3B2314" />
+              <path d="M4 5H16L15.2 10.5H4.8L4 5Z" fill="#F4EDE4" />
+            </svg>
+          </div>
+          <div>
+            <h1>Pilk</h1>
+            <p class="tagline">Pepsi + milk, priced and located</p>
+          </div>
+        </div>
+        <div class="topbar-actions">
+          <span id="provider-badge" class="chip-status" hidden></span>
+          <button type="button" id="open-sources" class="btn btn-outline btn-small" aria-haspopup="dialog">Data sources</button>
+        </div>
+      </header>
+
+      <p id="notice" class="notice" hidden></p>
+
+      <dialog id="sources-dialog" class="sources" aria-labelledby="sources-title">
+        <div class="sources-head">
+          <h2 id="sources-title">Data sources</h2>
+          <button type="button" class="icon-btn" id="close-sources" aria-label="Close">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
+          </button>
+        </div>
+        <p class="sources-intro">Pilk works without any keys: the typical price uses real government averages and the stores are a demo. Add a free key to see real stores, shelf prices and stock.</p>
+        <p id="sources-readonly" class="key-msg is-error" hidden>API keys can only be changed on the computer running Pilk.</p>
+
+        <section class="source">
+          <div class="source-head">
+            <h3>Government averages</h3>
+            <span class="badge badge-good">On</span>
+          </div>
+          <p class="source-desc">U.S. Bureau of Labor Statistics average retail prices for soft drinks and milk, used for the typical price. Free, no key needed.</p>
+        </section>
+
+        <section class="source" aria-labelledby="kroger-title">
+          <div class="source-head">
+            <h3 id="kroger-title">Kroger</h3>
+            <span id="kroger-state" class="badge badge-neutral">Not connected</span>
+          </div>
+          <p class="source-desc">Live prices and in-store stock at Kroger, Ralphs, Fred Meyer, King Soopers, Fry's, Smith's, QFC, Harris Teeter, Dillons and other Kroger-family stores. Free.</p>
+          <ol class="steps">
+            <li>Create a free account at <a href="https://developer.kroger.com" target="_blank" rel="noopener noreferrer">developer.kroger.com ↗</a></li>
+            <li>Register an app with the <b>Products</b> API. If it asks for an environment, pick <b>Production</b>.</li>
+            <li>Paste the app's client ID and client secret here.</li>
+          </ol>
+          <form id="kroger-form" class="key-form" autocomplete="off" novalidate>
+            <label class="field">
+              <span>Client ID</span>
+              <input id="kroger-id" name="clientId" spellcheck="false" autocomplete="off" autocapitalize="off" />
+            </label>
+            <label class="field">
+              <span>Client secret</span>
+              <input id="kroger-secret" name="clientSecret" type="password" spellcheck="false" autocomplete="new-password" />
+            </label>
+            <div class="key-actions">
+              <button type="submit" class="btn btn-primary">Check and save</button>
+              <button type="button" id="kroger-remove" class="link-btn" hidden>Remove keys</button>
+            </div>
+            <p id="kroger-msg" class="key-msg" role="status" aria-live="polite"></p>
+          </form>
+        </section>
+
+        <section class="source" aria-labelledby="serpapi-title">
+          <div class="source-head">
+            <h3 id="serpapi-title">Walmart &amp; Target <span class="muted">via SerpApi</span></h3>
+            <span id="serpapi-state" class="badge badge-neutral">Not connected</span>
+          </div>
+          <p class="source-desc">Coming soon: Pilk will use SerpApi for Walmart and Target store prices. Free for 250 searches a month. You can add a key now.</p>
+          <ol class="steps">
+            <li>Sign up at <a href="https://serpapi.com/users/sign_up" target="_blank" rel="noopener noreferrer">serpapi.com ↗</a> (it asks you to verify your email and phone).</li>
+            <li>Copy your key from <a href="https://serpapi.com/manage-api-key" target="_blank" rel="noopener noreferrer">serpapi.com/manage-api-key ↗</a> and paste it here.</li>
+          </ol>
+          <form id="serpapi-form" class="key-form" autocomplete="off" novalidate>
+            <label class="field">
+              <span>API key</span>
+              <input id="serpapi-key" name="apiKey" type="password" spellcheck="false" autocomplete="new-password" />
+            </label>
+            <div class="key-actions">
+              <button type="submit" class="btn btn-primary">Check and save</button>
+              <button type="button" id="serpapi-remove" class="link-btn" hidden>Remove key</button>
+            </div>
+            <p id="serpapi-msg" class="key-msg" role="status" aria-live="polite"></p>
+          </form>
+        </section>
+
+        <p class="sources-foot">Keys are checked with each service, then saved on this computer in <code id="config-path"></code>. Pilk never sends saved keys back to the browser.</p>
+      </dialog>
+
+      <main class="layout">
+        <div class="col col-left">
+          <section class="card card-caramel" id="name-card" aria-labelledby="blend-name">
+            <div class="stack-xs">
+              <p class="eyebrow">Your blend</p>
+              <h2 id="blend-name" class="blend-name">Pilk</h2>
+              <p id="blend-sub" class="blend-sub">Pepsi + Whole Milk</p>
+            </div>
+            <div class="stack-sm">
+              <div class="row-between">
+                <span class="eyebrow">Name ideas</span>
+                <button type="button" id="shuffle-names" class="pill-tonal">
+                  <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h2.5c2.2 0 3.4 1.2 4.6 3.6l1.8 2.8c1.2 2.4 2.4 3.6 4.6 3.6H20M4 17h2.5c1.4 0 2.4-.5 3.3-1.4M14.2 8.4c.9-.9 1.9-1.4 3.3-1.4H20M17 4l3 3-3 3M17 14l3 3-3 3" /></svg>
+                  Shuffle
+                </button>
+              </div>
+              <div id="name-alts" class="name-alts"></div>
+            </div>
+            <form id="custom-name-form" class="custom-name">
+              <label class="visually-hidden" for="custom-name">Custom name</label>
+              <input id="custom-name" maxlength="60" placeholder="Or name it yourself" autocomplete="off" />
+              <button type="submit" class="btn btn-ink">Save name</button>
+            </form>
+            <button type="button" id="reset-name" class="link-btn reset-name" hidden>Use generated name</button>
+          </section>
+
+          <section class="card" aria-labelledby="build-title">
+            <div class="card-head">
+              <h2 id="build-title" class="card-title">Pick your ingredients</h2>
+              <span class="muted small">Tap to remix</span>
+            </div>
+            <fieldset class="picker">
+              <legend>Pepsi</legend>
+              <div id="pepsi-picker" class="chips"></div>
+            </fieldset>
+            <fieldset class="picker">
+              <legend>Milk</legend>
+              <div id="milk-picker" class="chips"></div>
+            </fieldset>
+          </section>
+        </div>
+
+        <div class="col col-right">
+          <section class="card price-card" aria-labelledby="price-title">
+            <div class="card-head">
+              <h2 id="price-title" class="card-title">Average price</h2>
+              <span id="price-scope" class="muted small tabular"></span>
+            </div>
+            <div id="price-body" class="price-body" aria-live="polite">
+              <p class="muted">Find stores to see what your Pilk costs.</p>
+            </div>
+          </section>
+
+          <section class="card" aria-labelledby="ratio-title">
+            <div class="card-head">
+              <h2 id="ratio-title" class="card-title">Ratio</h2>
+              <span id="slosh-status" class="slosh-status" aria-hidden="true"></span>
+            </div>
+            <div class="ratio-layout">
+              <canvas id="glass" class="glass" width="224" height="320" role="img" aria-label="Glass showing the Pepsi to milk ratio"></canvas>
+              <div class="ratio-controls">
+                <div class="ratio-inputs">
+                  <label class="field">
+                    <span>Pepsi parts</span>
+                    <input id="ratio-pepsi" class="input-mono" type="number" min="0" max="100" step="0.5" inputmode="decimal" />
+                  </label>
+                  <span class="ratio-colon" aria-hidden="true">:</span>
+                  <label class="field">
+                    <span>Milk parts</span>
+                    <input id="ratio-milk" class="input-mono" type="number" min="0" max="100" step="0.5" inputmode="decimal" />
+                  </label>
+                </div>
+                <div class="field">
+                  <div class="row-between">
+                    <label for="milk-share">Milk share <output id="milk-share-out" for="milk-share"></output></label>
+                    <span class="muted small hint">Drag fast to slosh</span>
+                  </div>
+                  <input id="milk-share" class="pilk-slider" type="range" min="0" max="100" step="5" />
+                </div>
+                <div id="ratio-presets" class="presets" role="group" aria-label="Ratio presets"></div>
+                <label class="field-inline">
+                  <span>Serving size</span>
+                  <input id="serving" class="input-mono" type="number" min="1" max="128" step="1" inputmode="numeric" />
+                  <span>fl oz</span>
+                </label>
+              </div>
+            </div>
+            <p id="pour-line" class="pour-line"></p>
+          </section>
+        </div>
+
+        <section class="card stores-card" aria-labelledby="stores-title">
+          <h2 id="stores-title" class="card-title">Stores with both in stock</h2>
+          <form id="location-form" class="location-form">
+            <label class="field">
+              <span>ZIP code</span>
+              <input id="zip" class="input-mono" inputmode="numeric" pattern="\d{5}" maxlength="5" placeholder="e.g. 45202" autocomplete="postal-code" />
+            </label>
+            <button type="button" id="use-location" class="btn btn-outline">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="7" /><circle cx="12" cy="12" r="2.5" class="icon-fill" /><path d="M12 2v3M12 19v3M2 12h3M19 12h3" /></svg>
+              Use my location
+            </button>
+            <label class="field">
+              <span>Within</span>
+              <select id="radius">
+                <option value="5">5 miles</option>
+                <option value="10">10 miles</option>
+                <option value="25">25 miles</option>
+                <option value="50">50 miles</option>
+              </select>
+            </label>
+            <button type="submit" class="btn btn-primary">Find stores</button>
+          </form>
+          <p id="store-status" class="store-status" aria-live="polite"></p>
+          <div class="stores-layout">
+            <div id="map" class="map" hidden></div>
+            <ol id="store-list" class="store-list"></ol>
+          </div>
+          <details id="missing" class="missing" hidden>
+            <summary></summary>
+            <ul id="missing-list"></ul>
+          </details>
+        </section>
+      </main>
+
+      <footer class="footer">
+        <p>Prices are shelf prices for the cheapest in-stock size at each store, converted to cost per fluid ounce. Drink responsibly; stir gently.</p>
+      </footer>
+    </div>
+
+    <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+  </body>
+</html>

@@ -95,3 +95,7 @@ test/                  node:test suites
 To add another store chain, write a provider with `findStores({ zip, lat, lng, radiusMiles, limit })` and `searchProducts(storeId, term)` (see `src/providers/kroger.js`), then register it in `src/providers/index.js`.
 
 The server only listens on `127.0.0.1` and refuses requests addressed to other hostnames. Changes must come from Pilk's own page (other websites can't post to it), and API keys can only be changed from the computer Pilk runs on, even when it's shared on a network with `--host`. Saved keys are never sent back to the browser; the Data sources panel only shows their last four characters.
+
+## License
+
+[MIT](LICENSE)
